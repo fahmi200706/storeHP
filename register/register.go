@@ -33,24 +33,31 @@ var RegisterHTML = `<!DOCTYPE html>
             <p class="text-xs text-slate-500 dark:text-slate-400">Nikmati kemudahan belanja gadget di NexPhone</p>
         </div>
 
-        <form onsubmit="event.preventDefault(); alert('Registrasi berhasil! Silakan login.'); window.location.href='/login';" class="space-y-4">
+        <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Daftar Sebagai</label>
+                <select id="regRole" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-emerald-600 transition shadow-inner">
+                    <option value="customer">Pelanggan (Customer)</option>
+                    <option value="admin">Administrator</option>
+                </select>
+            </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Email</label>
-                <input type="email" required placeholder="nama@email.com" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-inner">
+                <input type="email" id="regEmail" required placeholder="nama@email.com" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-inner">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Nama Lengkap</label>
-                <input type="text" required placeholder="Nama Anda" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-inner">
+                <input type="text" id="regName" required placeholder="Nama Anda" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-inner">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Nomor Telepon</label>
-                <input type="tel" required placeholder="08123456789" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-inner">
+                <input type="tel" id="regPhone" required placeholder="08123456789" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-inner">
             </div>
             <div>
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Password</label>
-                <input type="password" required placeholder="••••••••" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-inner">
+                <input type="password" id="regPassword" required placeholder="••••••••" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-2xl px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-emerald-600 transition shadow-inner">
             </div>
-            <button type="submit" class="w-full py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/20">Daftar Sekarang</button>
+            <button type="submit" class="w-full py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/20 cursor-pointer">Daftar Sekarang</button>
         </form>
 
         <div class="text-center text-xs text-slate-500 dark:text-slate-400 space-x-2">
@@ -62,6 +69,32 @@ var RegisterHTML = `<!DOCTYPE html>
     </div>
 
     <script>
+        async function handleRegister(e) {
+            e.preventDefault();
+            const role = document.getElementById('regRole').value;
+            const email = document.getElementById('regEmail').value;
+            const name = document.getElementById('regName').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+
+            try {
+                const res = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, password, role })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Registrasi berhasil! Silakan login.');
+                    window.location.href = '/login';
+                } else {
+                    alert('Gagal: ' + data.message);
+                }
+            } catch (err) {
+                alert('Terjadi kesalahan jaringan.');
+            }
+        }
+
         function updateThemeUI() {
             const isDark = document.documentElement.classList.contains('dark');
             const sun = document.getElementById('sunIcon');

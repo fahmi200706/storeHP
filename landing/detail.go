@@ -98,8 +98,12 @@ var DetailHTML = `<!DOCTYPE html>
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                    <button onclick="buyWhatsApp()" class="flex-1 py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm text-center shadow-lg shadow-emerald-600/30 smooth-transition flex items-center justify-center space-x-2">
+                    <button onclick="buyWhatsApp()" class="flex-1 py-4 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm text-center shadow-lg shadow-emerald-600/30 smooth-transition flex items-center justify-center space-x-2 cursor-pointer">
                         <span>Beli / Tanya via WhatsApp</span>
+                        <span>→</span>
+                    </button>
+                    <button onclick="goToCheckout()" class="flex-1 py-4 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-sm text-center shadow-lg transition cursor-pointer border border-slate-700">
+                        <span>Checkout Mandiri</span>
                         <span>→</span>
                     </button>
                 </div>
@@ -224,6 +228,11 @@ var DetailHTML = `<!DOCTYPE html>
         function buyWhatsApp() {
             const text = 'Halo Admin NexPhone Store,%0A%0ASaya ingin memesan/bertanya mengenai:%0A- Produk: ' + name + '%0A- Harga: Rp ' + Number(price).toLocaleString('id-ID') + '%0A%0AMohon informasi ketersediaan dan proses pembayarannya, terima kasih!';
             window.open('https://wa.me/6281234567890?text=' + text, '_blank');
+        }
+
+        function goToCheckout() {
+            const query = new URLSearchParams({ name, price, img });
+            window.location.href = '/checkout?' + query.toString();
         }
 
         function handleLogout() {
