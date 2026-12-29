@@ -69,7 +69,7 @@ var CatalogHTML = `
             </div>
         </div>
 
-        <!-- Product Grid (Real Images) -->
+        <!-- Product Grid (Real Images) - Only "Lihat detail" button -->
         <div class="w-full max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="productGrid">
             <!-- Product 1 -->
             <div class="product-card bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-3xl overflow-hidden group flex flex-col justify-between hover:shadow-xl transition duration-300 shadow-sm" data-brand="apple" data-condition="baru" data-name="iphone 18 pro max">
@@ -87,15 +87,11 @@ var CatalogHTML = `
                         <p class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">Rp 21.999.000</p>
                     </div>
                 </div>
-                <div class="p-6 pt-0 space-y-3">
-                    <button onclick="goToDetail('iPhone 18 Pro Max 512GB Glacial', 21999000, '/images/iPhone 18 Pro Max 512GB Glacial.png', 'Layar 6.9 inci Super Retina XDR ProMotion 120Hz, Chipset Apple A19 Pro Bionic, Kamera Utama 48MP Fusion dengan 10x Optical Zoom, Baterai tahan 32 jam pemutaran video, Mendukung Wi-Fi 7 & Fast Charging 50W.')" class="w-full py-3.5 rounded-full bg-transparent hover:bg-emerald-500/10 border border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs transition flex items-center justify-center space-x-2">
+                <div class="p-6 pt-0">
+                    <button onclick="goToDetail('iPhone 18 Pro Max 512GB Glacial', 21999000, '/images/iPhone 18 Pro Max 512GB Glacial.png', 'Layar 6.9 inci Super Retina XDR ProMotion 120Hz, Chipset Apple A19 Pro Bionic, Kamera Utama 48MP Fusion dengan 10x Optical Zoom, Baterai tahan 32 jam pemutaran video, Mendukung Wi-Fi 7 & Fast Charging 50W.')" class="w-full py-3.5 rounded-full bg-transparent hover:bg-emerald-500/10 border border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
                         <span>Lihat detail</span>
                         <span>→</span>
                     </button>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="addToCart('iPhone 18 Pro Max 512GB Glacial', 21999000)" class="py-2.5 rounded-full bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px] font-bold smooth-transition">+ Keranjang</button>
-                        <button onclick="openOrderModal('iPhone 18 Pro Max 512GB Glacial', 21999000, '/images/iPhone 18 Pro Max 512GB Glacial.png')" class="py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold text-center transition shadow-sm">Beli WA</button>
-                    </div>
                 </div>
             </div>
 
@@ -115,15 +111,11 @@ var CatalogHTML = `
                         <p class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">Rp 18.999.000</p>
                     </div>
                 </div>
-                <div class="p-6 pt-0 space-y-3">
-                    <button onclick="goToDetail('Samsung Galaxy S26 Ultra 512GB', 18999000, '/images/Samsung Galaxy S26 Ultra, 512GB.png', 'Layar 6.8 inci Dynamic AMOLED 2X QHD+, S-Pen built-in dengan latensi ultra rendah, Snapdragon 8 Gen 5 for Galaxy, Kamera 200MP Quad Telephoto, Baterai 5500 mAh.')" class="w-full py-3.5 rounded-full bg-transparent hover:bg-emerald-500/10 border border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs transition flex items-center justify-center space-x-2">
+                <div class="p-6 pt-0">
+                    <button onclick="goToDetail('Samsung Galaxy S26 Ultra 512GB', 18999000, '/images/Samsung Galaxy S26 Ultra, 512GB.png', 'Layar 6.8 inci Dynamic AMOLED 2X QHD+, S-Pen built-in dengan latensi ultra rendah, Snapdragon 8 Gen 5 for Galaxy, Kamera 200MP Quad Telephoto, Baterai 5500 mAh.')" class="w-full py-3.5 rounded-full bg-transparent hover:bg-emerald-500/10 border border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
                         <span>Lihat detail</span>
                         <span>→</span>
                     </button>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="addToCart('Samsung Galaxy S26 Ultra 512GB', 18999000)" class="py-2.5 rounded-full bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px] font-bold smooth-transition">+ Keranjang</button>
-                        <button onclick="openOrderModal('Samsung Galaxy S26 Ultra 512GB', 18999000, '/images/Samsung Galaxy S26 Ultra, 512GB.png')" class="py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold text-center transition shadow-sm">Beli WA</button>
-                    </div>
                 </div>
             </div>
 
@@ -143,15 +135,11 @@ var CatalogHTML = `
                         <p class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">Rp 11.999.000</p>
                     </div>
                 </div>
-                <div class="p-6 pt-0 space-y-3">
-                    <button onclick="goToDetail('Xiaomi 18 Pro Velvet Red', 11999000, '/images/Xiaomi 18 Pro 5G 512GB 12GB RAM Velvet Red.png', 'Layar OLED 6.78 inci 144Hz Dolby Vision, Kolaborasi Leica Optical Master Lens, Snapdragon 8 Gen 5, RAM 12GB LPDDR5X, Fast Charging 120W HyperCharge.')" class="w-full py-3.5 rounded-full bg-transparent hover:bg-emerald-500/10 border border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs transition flex items-center justify-center space-x-2">
+                <div class="p-6 pt-0">
+                    <button onclick="goToDetail('Xiaomi 18 Pro Velvet Red', 11999000, '/images/Xiaomi 18 Pro 5G 512GB 12GB RAM Velvet Red.png', 'Layar OLED 6.78 inci 144Hz Dolby Vision, Kolaborasi Leica Optical Master Lens, Snapdragon 8 Gen 5, RAM 12GB LPDDR5X, Fast Charging 120W HyperCharge.')" class="w-full py-3.5 rounded-full bg-transparent hover:bg-emerald-500/10 border border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
                         <span>Lihat detail</span>
                         <span>→</span>
                     </button>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="addToCart('Xiaomi 18 Pro Velvet Red', 11999000)" class="py-2.5 rounded-full bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px] font-bold smooth-transition">+ Keranjang</button>
-                        <button onclick="openOrderModal('Xiaomi 18 Pro Velvet Red', 11999000, '/images/Xiaomi 18 Pro 5G 512GB 12GB RAM Velvet Red.png')" class="py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold text-center transition shadow-sm">Beli WA</button>
-                    </div>
                 </div>
             </div>
 
@@ -171,15 +159,11 @@ var CatalogHTML = `
                         <p class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400">Rp 12.499.000</p>
                     </div>
                 </div>
-                <div class="p-6 pt-0 space-y-3">
-                    <button onclick="goToDetail('Oppo Find X10 12GB/256GB', 12499000, '/images/Oppo Find X10 12GB 256GB.png', 'Kamera Hasselblad HyperTone Image Engine, Layar AMOLED Curved 120Hz LTPO, MediaTek Dimensity 9500, Baterai 5000 mAh dengan 80W SuperVOOC.')" class="w-full py-3.5 rounded-full bg-transparent hover:bg-emerald-500/10 border border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs transition flex items-center justify-center space-x-2">
+                <div class="p-6 pt-0">
+                    <button onclick="goToDetail('Oppo Find X10 12GB/256GB', 12499000, '/images/Oppo Find X10 12GB 256GB.png', 'Kamera Hasselblad HyperTone Image Engine, Layar AMOLED Curved 120Hz LTPO, MediaTek Dimensity 9500, Baterai 5000 mAh dengan 80W SuperVOOC.')" class="w-full py-3.5 rounded-full bg-transparent hover:bg-emerald-500/10 border border-emerald-600 dark:border-emerald-500 text-emerald-600 dark:text-emerald-400 font-extrabold text-xs transition flex items-center justify-center space-x-2 cursor-pointer">
                         <span>Lihat detail</span>
                         <span>→</span>
                     </button>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="addToCart('Oppo Find X10 12GB/256GB', 12499000)" class="py-2.5 rounded-full bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-[11px] font-bold smooth-transition">+ Keranjang</button>
-                        <button onclick="openOrderModal('Oppo Find X10 12GB/256GB', 12499000, '/images/Oppo Find X10 12GB 256GB.png')" class="py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold text-center transition shadow-sm">Beli WA</button>
-                    </div>
                 </div>
             </div>
         </div>
@@ -220,7 +204,7 @@ var CatalogHTML = `
         function filterBrandDirect(brand) {
             activeBrand = brand;
             brandButtons.forEach(b => {
-                if(b.getAttribute('data-brand') === brand) {
+                if (b.getAttribute('data-brand') === brand) {
                     b.classList.remove('bg-white', 'dark:bg-slate-950', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
                     b.classList.add('bg-emerald-600', 'text-white', 'font-semibold', 'shadow-sm');
                 } else {
